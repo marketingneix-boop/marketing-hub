@@ -940,9 +940,9 @@ const avTog=$('#avTog'); avTog.onclick=()=>{ const on=avTog.getAttribute('aria-s
 
 /* presentaciones */
 const GR={arena:"radial-gradient(ellipse 80% 70% at 50% 120%, rgba(154,142,125,.95) 0%, rgba(154,142,125,.35) 40%, rgba(154,142,125,0) 72%), #232323",azul:"radial-gradient(circle at 85% 90%, rgba(0,63,97,.95) 0%, rgba(0,63,97,0) 55%), #121211"};
-const INST=[{t:'Presentación <em>institucional</em>',n:'Institucional en español',m:'16 láminas · versión por defecto',u:'pdfs/institucional-resumida.pdf',f:'neix-presentacion-institucional-ES.pdf',g:'arena',k:'Español'},
- {t:'Institutional <em>presentation</em>',n:'Institucional en inglés',m:'16 slides · para contactos del exterior',u:'pdfs/institucional-extendida.pdf',f:'neix-presentacion-institucional-EN.pdf',g:'azul',k:'English'}];
-$('#dInst').innerHTML=INST.map(p=>`<div class="dk rise"><a class="deck" href="${p.u}" target="_blank" rel="noopener"><div class="dk-cv" style="background:${GR[p.g]}"><span class="k">${p.k}</span><h3>${p.t}</h3><span class="l" data-logo="white"></span></div></a><div class="dk-meta"><b>${p.n}</b><span>${p.m}</span><div class="dk-row"><a class="mini-pill" href="${p.u}" target="_blank" rel="noopener">Abrí</a><a class="mini-pill" href="${p.u}" download="${p.f}">Descargá</a></div></div></div>`).join('');
+const INST=[{t:'Presentación <em>institucional</em>',n:'Institucional en español',m:'16 láminas · versión por defecto',u:'pdfs/institucional-es.pdf',f:'neix-presentacion-institucional-ES.pdf',g:'arena',k:'Español'},
+ {t:'Institutional <em>presentation</em>',n:'Institucional en inglés',m:'16 slides · para contactos del exterior',u:'pdfs/institucional-en.pdf',f:'neix-presentacion-institucional-EN.pdf',g:'azul',k:'English'}];
+$('#dInst').innerHTML=INST.map(p=>`<div class="dk rise"><a class="deck" href="${p.u}" target="_blank" rel="noopener"><div class="dk-cv" style="background:${GR[p.g]}"><span class="k">${p.k}</span><h3>${p.t}</h3><span class="l" data-logo="white"></span></div></a><div class="dk-meta"><b>${p.n}</b><span>${p.m}</span><div class="dk-row"><a class="mini-pill" href="${p.u}" target="_blank" rel="noopener">Abrí</a><button class="mini-pill" data-dlsrc="${p.u}" data-name="${p.f}">Descargá</button></div></div></div>`).join('');
 const strip=$('#strip'); const sl=A.slides.map((s,i)=>`<img src="${s}" alt="" loading="lazy">`).join(''); strip.innerHTML=sl+sl;
 
 /* datos */
@@ -988,8 +988,8 @@ const IDX=[
  {g:'Datos',t:'Pieza de dirección oficial',s:'Para compartir con clientes',k:'direccion pieza imagen whatsapp',fn:ACTS['dl-address']},
  {g:'Presentaciones',t:'Template de presentaciones 2026',s:'PowerPoint · 17 layouts',k:'template plantilla ppt pptx powerpoint editable presentacion deck',fn:()=>{closePal(); ACTS['dl-pptx2026']();}},
  {g:'Presentaciones',t:'Hoja membretada',s:'Word · A4',k:'hoja membretada membrete word docx carta nota papel',fn:()=>{closePal(); ACTS['dl-docx2026']();}},
- {g:'Presentaciones',t:'Presentación institucional en español',s:'PDF · 16 láminas',k:'presentacion institucional pdf deck pitch',fn:go('pdfs/institucional-resumida.pdf')},
- {g:'Presentaciones',t:'Presentación institucional en inglés',s:'PDF · 16 slides',k:'presentation institutional english pdf deck pitch',fn:go('pdfs/institucional-extendida.pdf')},
+ {g:'Presentaciones',t:'Presentación institucional en español',s:'PDF · 16 láminas',k:'presentacion institucional pdf deck pitch',fn:go('pdfs/institucional-es.pdf')},
+ {g:'Presentaciones',t:'Presentación institucional en inglés',s:'PDF · 16 slides',k:'presentation institutional english pdf deck pitch',fn:go('pdfs/institucional-en.pdf')},
  {g:'Accesos',t:'Hub de productos',s:'One pagers, playbook, simuladores',k:'productos ficha one pager simulador propuesta cauciones on fal fci cartera instructivo cuenta banco transferencia cbu swift epyme',fn:go('https://producthubneix.vercel.app/#soluciones')},
  {g:'Accesos',t:'Manual de marca completo',s:'manual-neix.netlify.app',k:'manual brandbook',fn:go(MAN)},
  {g:'Contacto',t:'Teléfono Buenavista',s:'+54 (11) 4859-1552',k:'telefono llamar',fn:()=>{closePal(); copy('+54 (11) 4859-1552','Teléfono copiado');}},
